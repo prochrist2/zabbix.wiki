@@ -247,3 +247,9 @@ Name : Zabbix monitoring
 Zabbix Dashboard
 Username : admin
 Password : zabbix
+
+
+
+
+grant all privileges on *.* to 'root'@'%' identified by '비밀번호';
+flush privileges;
