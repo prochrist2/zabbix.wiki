@@ -160,29 +160,12 @@ DBPassword=test123
 
 
 
-    384 max_execution_time = 600  (30 → 600)
-
-
-
-    394 max_input_time = 600  (60 → 600)
-
-
-
-    405 memory_limit = 256M  (128M → 256M)
-
-
-
-    672 post_max_size = 32M  (8M → 32M)
-
-
-
-    800 upload_max_filesize = 16M  (2M → 16M)
-
-
-
-    878 date.timezone = Asia/Seoul  (앞에 ; 주석제거후 한국시간으로 설정)
-
-
+384 max_execution_time = 600  (30 → 600)
+394 max_input_time = 600  (60 → 600)
+405 memory_limit = 256M  (128M → 256M)
+672 post_max_size = 32M  (8M → 32M)
+800 upload_max_filesize = 16M  (2M → 16M)
+878 date.timezone = Asia/Seoul  (앞에 ; 주석제거후 한국시간으로 설정)
 
 :wq (저장)
 
