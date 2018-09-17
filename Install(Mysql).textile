@@ -9,7 +9,7 @@ yum install epel-release -y
 3. systemctl start mariadb
    systemctl enable mariadb
 
-   systemctl start httpd
+systemctl start httpd
    systemctl enable httpd
 
    ps -ef | grep mysql
