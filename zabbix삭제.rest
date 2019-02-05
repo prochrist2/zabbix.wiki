@@ -5,11 +5,13 @@
 2. 
 
 # mv /etc/httpd/conf.d/onapp-zabbix.conf /etc/httpd/conf.d/onapp-zabbix.conf.rpmsave
+
 # systemctl restart httpd
 
 3. 
 
 # mysql -u root -h <MYSQL_HOST> -e "drop database zabbix;"
+
 # mysql -u root -h <MYSQL_HOST> -e "drop user 'zabbix'@'<HOST>';"
 
 4.
