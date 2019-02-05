@@ -4,8 +4,6 @@
 
 2. 
 
-# mv /etc/httpd/conf.d/onapp-zabbix.conf /etc/httpd/conf.d/onapp-zabbix.conf.rpmsave
-
 # systemctl restart httpd
 
 3. 
