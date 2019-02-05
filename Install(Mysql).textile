@@ -175,9 +175,9 @@ DBPassword=test123
 878 date.timezone = Asia/Seoul  (앞에 ; 주석제거후 한국시간으로 설정)
 
 :wq (저장)
+9. yum install -y net-
 
-
-9. 
+10. yum install net-snmp net-snmp-utils
 
 [root@localhost ~]#systemctl start zabbix-server
 
