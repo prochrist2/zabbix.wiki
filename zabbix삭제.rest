@@ -2,6 +2,7 @@
 
 # yum remove zabbix zabbix-release zabbix-server zabbix-server-mysql zabbix-web zabbix-web-mysql onapp-zabbix
 
+# yum remove -y zabbix-server-mysql zabbix-web-mysql mysql mariadb-server httpd php
 2. 
 
 # systemctl restart httpd
