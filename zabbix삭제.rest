@@ -8,9 +8,9 @@
 
 3. 
 
-# mysql -u root -h localhost -e "drop database ZABBIXDB;"
+# mysql -uroot -p -hlocalhost -e "drop database ZABBIXDB;"
 
-# mysql -u root -h localhost -e "drop user 'zabbix'@'localhost';"
+# mysql -uroot -p -hlocalhost -e "drop user 'zabbix'@'localhost';"
 
 4.
 
