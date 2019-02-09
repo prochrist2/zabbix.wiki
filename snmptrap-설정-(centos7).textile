@@ -1,0 +1,28 @@
+yum install -y net-snmp-utils net-snmp-perl net-snmp
+
+wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/2.2.1/zabbix-2.2.1.tar.gz
+tar -zxvf zabbix-2.2.1.tar.gz
+
+cp ./zabbix-2.2.1/misc/snmptrap/zabbix_trap_receiver.pl /usr/bin
+chmod +x /usr/bin/zabbix_trap_receiver.pl
+
+vi /etc/snmp/snmptrapd.conf
+
+\# you can set multiple community names:
+\# authCommunity execute public
+\# authCommunity execute S7di@kjh8
+authCommunity execute public
+perl do "/usr/bin/zabbix_trap_receiver.pl";
+
+
+vi /etc/zabbix/zabbix_server.conf
+
+StartSNMPTrapper=1
+SNMPTrapperFile=/tmp/zabbix_traps.tmp
+
+systemctl restart zabbix-server
+systemctl restart snmptrapd
+
+touch /tmp/zabbix_traps.tmp
+chown zabbix:zabbix /tmp/zabbix_traps.tmp
+systemctl restart zabbix-server
