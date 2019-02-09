@@ -1,0 +1,5 @@
+snmp-server host 172.21.45.200 traps version 2c ktNMS
+snmp-server community ktNMS group network-operator
+snmp-server community ktNMS use-acl acl_snmp
+ip access-list acl_snmp
+  10 permit ip 172.21.45.0/24 any log 
