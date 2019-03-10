@@ -8,3 +8,4 @@ ip access-list acl_snmp
 
 logging server 172.21.45.200 facility syslog use-vrf management 
 logging source-interface mgmt0
+logging monitor 7
