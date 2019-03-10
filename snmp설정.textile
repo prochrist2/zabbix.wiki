@@ -3,3 +3,7 @@ snmp-server community ktNMS group network-operator
 snmp-server community ktNMS use-acl acl_snmp
 ip access-list acl_snmp
   10 permit ip 172.21.45.0/24 any log 
+
+
+logging server 172.21.45.200 facility syslog use-vrf management 
+logging source-interface mgmt0
