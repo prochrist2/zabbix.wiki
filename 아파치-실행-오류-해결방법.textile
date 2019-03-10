@@ -1,3 +1,5 @@
+https://www.enteroa.com/tag/no-space-left-on-device/
+
 아파치 프로세스 정상 시작 못하고  error_log 에서 아래 메세지가 나오는 경우가 있다.
  vi /var/log/httpd/error_log
 
