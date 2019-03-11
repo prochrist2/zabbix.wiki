@@ -45,6 +45,11 @@ admin@Songjun-CSQ125# set snmp trap-group 5Gnms1 targets 172.29.10.51
 set snmp community 5Gnms1 clients 0.0.0.0/0 restrict 
 
 {master}[edit]
+admin@Songjun-CSQ126# set snmp trap-options source-address 172.29.151.39 
+(admin@Songjun-CSQ126# set snmp trap-options source-address lo0 )
+
+
+{master}[edit]
 admin@Songjun-CSQ125# commit 
 re0: 
 configuration check succeeds
