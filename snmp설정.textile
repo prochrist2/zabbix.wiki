@@ -42,6 +42,9 @@ admin@Songjun-CSQ125# set snmp trap-group 5Gnms1 targets 172.21.45.200
 admin@Songjun-CSQ125# set snmp trap-group 5Gnms1 targets 172.29.10.51     
 
 {master}[edit]
+set snmp community 5Gnms1 clients 0.0.0.0/0 restrict 
+
+{master}[edit]
 admin@Songjun-CSQ125# commit 
 re0: 
 configuration check succeeds
