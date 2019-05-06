@@ -1,17 +1,21 @@
 1. cisco (n9k)
 
-snmp-server host 172.21.45.200 traps version 2c ktNMS
-snmp-server community ktNMS group network-operator
-snmp-server community ktNMS use-acl acl_snmp
-snmp-server source-interface traps mgmt0
+configure
+snmp-server source-interface traps loopback0
+snmp-server host 172.29.151.10 traps version 2c 5Gnms1
+snmp-server host 172.21.45.200 traps version 2c 5Gnms1
+snmp-server community 5Gnms1 group network-operator
+snmp-server community 5Gnms1 use-ipv4acl acl_snmp
+snmp-server enable traps system Clock-change-notification
+
 ip access-list acl_snmp
-  10 permit ip 172.21.45.0/24 any log 
-
-
+ 10 permit ip 172.29.151.0/24 any log
+ 20 permit ip 172.21.45.0/24 any log
+ exit
 logging server 172.21.45.200 facility syslog use-vrf management 
 logging source-interface mgmt0
 logging monitor 7
-
+end
 
 2. 쥬니퍼
 admin@Songjun-CSQ125> configure
