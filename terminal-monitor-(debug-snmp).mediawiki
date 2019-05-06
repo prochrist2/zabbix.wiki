@@ -1,0 +1,15 @@
+ttp://www.gnu.org/licenses/old-licenses/library.txt.
+
+mgmt_sw# terminal monitor 
+
+mgmt_sw# debug snmp ?
+  all               Enable all debug outputs
+  errors            Enable error outputs
+  mts               Enable dump of MTS Packets and Headers
+  notif-errors      Enable Notif thread debug error outputs
+  notif-trace       Enable Notif thread debug trace outputs
+  pkt-dump          Enable pkt dump debug outputs
+  req-latency-time  Enable logging of time taken by mib object processing
+  trace             Enable trace-level debug outputs
+
+mgmt_sw# debug snmp all
