@@ -1,0 +1,74 @@
+CacheSize 수정(8M -> 64M) 후 복구
+
+[root@zabbix-oam ~]# vi /etc/zabbix/zabbix_server.conf | grep Cach
+### Option: CacheSize
+# CacheSize=8M
+CacheSize=64M
+
+
+
+[root@zabbix-oam ~]# tail -200 /var/log/zabbix/zabbix_server.log 
+  5275:20190508:014624.858 using configuration file: /etc/zabbix/zabbix_server.conf
+  5275:20190508:014624.863 current database version (mandatory/optional): 04020000/04020000
+  5275:20190508:014624.863 required mandatory version: 04020000
+  5275:20190508:014625.313 __mem_malloc: skipped 0 asked 24 skip_min 18446744073709551615 skip_max 0
+  5275:20190508:014625.313 [file:dbconfig.c,line:94] __zbx_mem_realloc(): out of memory (requested 16 bytes)
+  5275:20190508:014625.313 [file:dbconfig.c,line:94] __zbx_mem_realloc(): please increase CacheSize configuration parameter
+  5275:20190508:014625.313 === memory statistics for configuration cache ===
+  5275:20190508:014625.313 min chunk size: 18446744073709551615 bytes
+  5275:20190508:014625.313 max chunk size:          0 bytes
+  5275:20190508:014625.313 memory of total size 8388232 bytes fragmented into 73965 chunks
+  5275:20190508:014625.313 of those,          0 bytes are in        0 free chunks
+  5275:20190508:014625.313 of those,    7204808 bytes are in    73965 used chunks
+  5275:20190508:014625.313 ================================
+  5275:20190508:014625.313 === Backtrace: ===
+  5275:20190508:014625.313 9: /usr/sbin/zabbix_server(zbx_backtrace+0x42) [0x55de6faafa16]
+  5275:20190508:014625.313 8: /usr/sbin/zabbix_server(__zbx_mem_realloc+0x169) [0x55de6faab1e8]
+  5275:20190508:014625.313 7: /usr/sbin/zabbix_server(+0x15e02c) [0x55de6fa7502c]
+  5275:20190508:014625.313 6: /usr/sbin/zabbix_server(+0x1690f2) [0x55de6fa800f2]
+  5275:20190508:014625.313 5: /usr/sbin/zabbix_server(DCsync_configuration+0x12d3) [0x55de6fa815c8]
+  5275:20190508:014625.313 4: /usr/sbin/zabbix_server(MAIN_ZABBIX_ENTRY+0x746) [0x55de6f95698a]
+  5275:20190508:014625.313 3: /usr/sbin/zabbix_server(daemon_start+0x2f6) [0x55de6faaf25a]
+  5275:20190508:014625.313 2: /usr/sbin/zabbix_server(main+0x312) [0x55de6f956242]
+  5275:20190508:014625.313 1: /lib64/libc.so.6(__libc_start_main+0xf5) [0x7f52f9488445]
+  5275:20190508:014625.313 0: /usr/sbin/zabbix_server(+0x3e309) [0x55de6f955309]
+  5303:20190508:014633.690 Starting Zabbix Server. Zabbix 4.2.1 (revision 92832).
+  5303:20190508:014633.690 ****** Enabled features ******
+  5303:20190508:014633.690 SNMP monitoring:           YES
+  5303:20190508:014633.690 IPMI monitoring:           YES
+  5303:20190508:014633.691 Web monitoring:            YES
+  5303:20190508:014633.691 VMware monitoring:         YES
+  5303:20190508:014633.691 SMTP authentication:       YES
+  5303:20190508:014633.691 Jabber notifications:       NO
+  5303:20190508:014633.691 Ez Texting notifications:  YES
+  5303:20190508:014633.691 ODBC:                      YES
+  5303:20190508:014633.691 SSH2 support:              YES
+  5303:20190508:014633.691 IPv6 support:              YES
+  5303:20190508:014633.691 TLS support:               YES
+  5303:20190508:014633.691 ******************************
+  5303:20190508:014633.691 using configuration file: /etc/zabbix/zabbix_server.conf
+  5303:20190508:014633.695 current database version (mandatory/optional): 04020000/04020000
+  5303:20190508:014633.696 required mandatory version: 04020000
+  5303:20190508:014634.153 server #0 started [main process]
+  5310:20190508:014634.154 server #1 started [configuration syncer #1]
+  5311:20190508:014634.155 server #2 started [housekeeper #1]
+  5312:20190508:014634.155 server #3 started [timer #1]
+  5313:20190508:014634.155 server #4 started [http poller #1]
+  5315:20190508:014634.156 server #5 started [discoverer #1]
+  5317:20190508:014634.156 server #6 started [history syncer #1]
+  5318:20190508:014634.157 server #7 started [history syncer #2]
+  5320:20190508:014634.157 server #8 started [history syncer #3]
+  5322:20190508:014634.158 server #9 started [history syncer #4]
+  5324:20190508:014634.158 server #10 started [escalator #1]
+  5326:20190508:014634.159 server #11 started [snmp trapper #1]
+  5327:20190508:014634.159 server #12 started [proxy poller #1]
+  5329:20190508:014634.159 server #13 started [self-monitoring #1]
+  5330:20190508:014634.160 server #14 started [task manager #1]
+  5331:20190508:014634.160 server #15 started [poller #1]
+  5333:20190508:014634.161 server #16 started [poller #2]
+  5334:20190508:014634.161 server #17 started [poller #3]
+  5335:20190508:014634.162 server #18 started [poller #4]
+  5337:20190508:014634.162 server #19 started [poller #5]
+  5338:20190508:014634.163 server #20 started [unreachable poller #1]
+  5340:20190508:014634.163 server #21 started [trapper #1]
+  5341:20190508:014634.164 server #22 started [trapper #2]
