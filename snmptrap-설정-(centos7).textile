@@ -13,7 +13,7 @@ vi /etc/snmp/snmptrapd.conf
 \# you can set multiple community names:
 \# authCommunity execute public
 \# authCommunity execute S7di@kjh8
-authCommunity execute ktfNMS%  (community name)
+authCommunity execute 5Gnms1  (community name)
 perl do "/usr/bin/zabbix_trap_receiver.pl";
 
 
