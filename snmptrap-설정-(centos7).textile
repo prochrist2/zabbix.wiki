@@ -1,7 +1,8 @@
 yum install -y net-snmp-utils net-snmp-perl net-snmp
 
-## wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/2.2.1/zabbix-2.2.1.tar.gz
+
 wget https://github.com/prochrist2/zabbix/raw/master/zabbix-2.2.1.tar.gz
+(wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/2.2.1/zabbix-2.2.1.tar.gz)
 tar -zxvf zabbix-2.2.1.tar.gz
 
 cp ./zabbix-2.2.1/misc/snmptrap/zabbix_trap_receiver.pl /usr/bin
