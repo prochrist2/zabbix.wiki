@@ -26,3 +26,8 @@ class CFrontendSetup {
         const MIN_PHP_GD_VERSION = '2.0';
         const MIN_PHP_LIBXML_VERSION = '2.6.15';
         const REQUIRED_PHP_ARG_SEPARATOR_OUTPUT = '&';
+
+
+
+systemctl restart httpd
+systemctl restart zabbix-server
