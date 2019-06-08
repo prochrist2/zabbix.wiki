@@ -1,0 +1,17 @@
+tcpdump -i em4 src 172.21.45.164 and port 162
+
+- zabbix 서버의 snmp 수신 인터페이스 : em4
+- 스위치 ip : 172.21.45.164
+- trap 메세지 전송 port : 162
+- snmp get port : 161
+
+
+[root@zabbix-server ~]# tcpdump -n -i eno1 icmp
+tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
+listening on eno1, link-type EN10MB (Ethernet), capture size 262144 bytes
+16:25:06.663737 IP 172.21.45.200 > 172.29.151.11: ICMP echo request, id 27033, seq 0, length 38
+16:25:06.676906 IP 172.29.151.11 > 172.21.45.200: ICMP echo reply, id 27033, seq 0, length 38
+16:25:07.681248 IP 172.21.45.200 > 172.29.151.12: ICMP echo request, id 27037, seq 0, length 38
+16:25:07.694326 IP 172.29.151.12 > 172.21.45.200: ICMP echo reply, id 27037, seq 0, length 38
+16:25:08.699294 IP 172.21.45.200 > 172.29.151.35: ICMP echo request, id 27048, seq 0, length 38
+16:25:08.712354 IP 172.29.151.35 > 172.21.45.200: I
