@@ -4,8 +4,8 @@
 
 2. GNS3
 edit - preferences - VMware - Advanced local settings 
-a) vmnet2 to vmnet3 Configure (zabbix 서버 NIC 2개 사용)
-b) "Block network traffic originating from the host OS" 체크
+1) vmnet2 to vmnet3 Configure (zabbix 서버 NIC 2개 사용)
+2) "Block network traffic originating from the host OS" 체크
 
 3. VMWARE WORKSTATION
 Network Adaptor - Custom (VMnet2)/Custom (VMnet3)
