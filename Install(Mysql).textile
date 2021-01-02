@@ -238,7 +238,7 @@ Configure DB Connection
 Database port 0
 Database name : ZABBIXDB
 User : zabbix
-Password : test123
+Password : qntkszhdj1!
 
 
 
@@ -250,8 +250,8 @@ Name : Zabbix monitoring
 
 
 
-Zabbix Dashboard
-Username : admin
+Zabbix Dashboard(로그인)
+Username : Admin
 Password : zabbix
 
 
