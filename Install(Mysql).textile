@@ -231,7 +231,8 @@ apache    13362  13358  0 14:14 ?        00:00:00 /usr/sbin/httpd -DFOREGROUND
 apache    13363  13358  0 14:14 ?        00:00:00 /usr/sbin/httpd -DFOREGROUND
 apache    13364  13358  0 14:14 ?        00:00:00 /usr/sbin/httpd -DFOREGROUND
 
-10. 
+10. http://localhost/zabbix 접속
+
 Configure DB Connection
 
 Database port 0
