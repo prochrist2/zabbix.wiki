@@ -18,6 +18,6 @@ and it.hostid=ht.hostid and tu.itemid in (select itemid from items where hostid 
 
 # 서부산NSN_IN
 select ht.name,it.hostid, it.key_, from_unixtime(tu.clock),tu.itemid,round(tu.value_max/1024/1024/1024,2) from trends_uint tu, items it, hosts ht where it.itemid=tu.itemid
-and it.hostid=ht.hostid and tu.itemid in (select itemid from items where hostid in (10518, 10519) and snmp_oid like '%ifHCInOctets%' and name like in ('%GWN%','%CSQ%')) ;
+and it.hostid=ht.hostid and tu.itemid in (select itemid from items where hostid in (10518, 10519) and snmp_oid like '%ifHCInOctets%' and (name like '%GWN%' or name like '%CSQ%'));
 
 
